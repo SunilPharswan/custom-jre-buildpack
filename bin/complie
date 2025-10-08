@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -e
+
+BUILD_DIR=$1
+CACHE_DIR=$2
+echo "-----> Installing OpenJDK 17 JRE"
+
+# Create target directory
+mkdir -p $BUILD_DIR/.java
+cd $BUILD_DIR/.java
+
+# Download JRE (Temurin distribution example — adjust if needed)
+JRE_URL="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.12%2B7/OpenJDK17U-jre_x64_linux_hotspot_17.0.12_7.tar.gz"
+curl -L -o jre.tar.gz $JRE_URL
+tar -xzf jre.tar.gz --strip-components=1
+rm jre.tar.gz
+
+# Set up environment variables for runtime
+mkdir -p $BUILD_DIR/.profile.d
+cat > $BUILD_DIR/.profile.d/java.sh <<'EOF'
+export JAVA_HOME="$HOME/.java"
+export PATH="$JAVA_HOME/bin:$PATH"
+EOF
+
+echo "-----> JRE installed at \$HOME/.java"

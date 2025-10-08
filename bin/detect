@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Always apply this buildpack
+echo "custom-jre-buildpack"
+exit 0
